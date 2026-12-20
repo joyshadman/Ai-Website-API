@@ -8,10 +8,15 @@ const FREE_SUFFIX = ':free';
 /** At most this many different models are tried for one generation. */
 export const MAX_ATTEMPTS = 3;
 
+/**
+ * Check these against https://openrouter.ai/api/v1/models before relying on them.
+ * Retired ids return 404 and a degraded provider returns 400, so a stale list
+ * makes every generation fail even though the API key and credits are fine.
+ * Verified working with the create prompt on 2026-12-20.
+ */
 export const DEFAULT_AI_MODELS = [
-    'cohere/north-mini-code:free',
-    'nvidia/nemotron-3-ultra-550b-a55b:free',
-    'recursive/flint-v1.0:free',
+    'z-ai/glm-5.3:free',
+    '~z-ai/glm-latest:free',
 ] as const;
 
 export function parseAiModels(raw: string | undefined): string[] {
